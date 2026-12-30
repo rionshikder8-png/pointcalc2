@@ -3,6 +3,9 @@
 An advanced esports tournament table maker, point calculation engine and graphics
 studio that runs entirely in the browser. No database, no account, no build step.
 
+**Live app:** <https://rionshikder8-png.github.io/pointcalc2/>
+**Repository:** <https://github.com/rionshikder8-png/pointcalc2>
+
 Create a tournament, paste your teams, enter match results, and PointCalc 2.0 keeps a
 live leaderboard, generates professional result tables, MVP/award graphics and full
 banner designs — in English and বাংলা.
@@ -175,6 +178,41 @@ npm install puppeteer-core
 
 All four suites pass on the delivered build. Screenshots produced by the harness are in
 `tests/screenshots/`.
+
+---
+
+## Deploying to GitHub Pages (free hosting and URL)
+
+This repository is already published as a GitHub Pages project site, which gives a free
+`https://<user>.github.io/pointcalc2/` address with HTTPS.
+
+To do the same for a fork or a fresh copy:
+
+1. Push the contents of this folder to the repository's default branch (`main`) with
+   `index.html` at the root.
+2. Repository → **Settings → Pages** → *Source: Deploy from a branch* → branch `main`,
+   folder `/ (root)` → **Save**.
+3. Wait for the first build (about a minute), then open
+   `https://<user>.github.io/<repo>/`.
+
+The `.nojekyll` file in the root stops Jekyll from processing the static assets.
+
+**What Pages cannot do:** it serves static files only, so the optional PHP endpoints in
+`server/api/` (AI proxy, rewarded-ad verification, premium codes) are not executed there.
+On Pages those three features show their honest "not configured" states, while every
+calculator, table, graphic, export and storage feature works normally. To enable them,
+host `server/api/` on any PHP host and point the app at it:
+
+```js
+// browser console, once — stored in this browser's preferences
+PC.store.setPref('serverBase', 'https://your-php-host.example/pointcalc2/server/');
+```
+
+### Custom domain
+
+A custom domain is not free: buy one from any registrar and add it under
+**Settings → Pages → Custom domain** (this writes a `CNAME` file). GitHub then serves the
+same site over HTTPS on your domain. The free `github.io` address keeps working.
 
 ---
 
