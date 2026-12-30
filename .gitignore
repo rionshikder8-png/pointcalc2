@@ -1,0 +1,9 @@
+node_modules/
+package.json
+package-lock.json
+tests/screenshots/
+tests/tmp/
+server/api/config.php
+server/data/*.json
+.DS_Store
+*.log

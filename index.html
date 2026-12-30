@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-motion="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="PointCalc 2.0 — advanced esports tournament table maker, point calculation engine and graphics studio.">
+<title>PointCalc 2.0</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/hindsiliguri.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/views.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div class="bg-stage" aria-hidden="true">
+  <div class="bg-blob bg-blob--blue"></div>
+  <div class="bg-blob bg-blob--violet"></div>
+  <div class="bg-blob bg-blob--cyan"></div>
+  <div class="bg-grain"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<div id="boot" class="boot">
+  <div class="boot__mark" data-icon="spark" data-icon-size="34"></div>
+  <div class="boot__bar"><span></span></div>
+  <p class="boot__text" data-i18n="app.loading">Preparing your workspace…</p>
+</div>
+
+<div id="app" class="app" hidden>
+  <header class="topbar glass" id="topbar">
+    <div class="topbar__left">
+      <button class="icon-btn topbar__menu" data-action="toggle-rail" aria-label="Menu" data-i18n-aria="nav.menu">
+        <span data-icon="menu"></span>
+      </button>
+      <div class="brand">
+        <span class="brand__mark" data-icon="spark"></span>
+        <div class="brand__text">
+          <strong id="appName">PointCalc 2.0</strong>
+          <span class="brand__sub" data-i18n="app.tagline">Tournament Engine</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar__center">
+      <button class="project-chip" data-action="open-project-switcher" aria-haspopup="dialog">
+        <span class="project-chip__dot"></span>
+        <span class="project-chip__name" id="activeProjectName">—</span>
+        <span data-icon="chevron-down" data-icon-size="16"></span>
+      </button>
+    </div>
+
+    <div class="topbar__right">
+      <span class="save-state" id="saveState" data-state="saved" title="">
+        <span class="save-state__dot"></span>
+        <span class="save-state__text" data-i18n="app.saved">Saved</span>
+      </span>
+      <button class="icon-btn" data-action="toggle-lang" aria-label="Language" data-i18n-aria="settings.language">
+        <span class="lang-btn__label" id="langLabel">বাং</span>
+      </button>
+      <button class="icon-btn" data-action="toggle-theme" aria-label="Appearance" data-i18n-aria="settings.appearance">
+        <span data-icon="moon"></span>
+      </button>
+      <button class="icon-btn" data-action="open-settings" aria-label="Settings" data-i18n-aria="nav.settings">
+        <span data-icon="settings"></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="rail glass" id="rail" aria-label="Primary"></nav>
+
+  <main class="main" id="view" tabindex="-1"></main>
+
+  <nav class="tabbar glass" id="tabbar" aria-label="Primary"></nav>
+</div>
+
+<div id="modalRoot" class="modal-root" aria-live="polite"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+<noscript>
+  <div class="noscript">PointCalc 2.0 needs JavaScript enabled.</div>
+</noscript>
+
+<script src="assets/js/core/util.js"></script>
+<script src="assets/js/core/db.js"></script>
+<script src="assets/js/core/i18n.js"></script>
+<script src="assets/js/core/scoring.js"></script>
+<script src="assets/js/ui/icons.js"></script>
+<script src="assets/js/ui/kit.js"></script>
+<script src="assets/js/ui/viewkit.js"></script>
+<script src="assets/js/core/store.js"></script>
+<script src="assets/js/core/router.js"></script>
+<script src="assets/js/ai/engine.js"></script>
+<script src="assets/js/ai/client.js"></script>
+<script src="assets/js/render/canvas-kit.js"></script>
+<script src="assets/js/render/stickers.js"></script>
+<script src="assets/js/render/table-renderer.js"></script>
+<script src="assets/js/render/design-renderer.js"></script>
+<script src="assets/js/render/exporters.js"></script>
+<script src="assets/js/views/workspace.js"></script>
+<script src="assets/js/views/organization.js"></script>
+<script src="assets/js/views/teams.js"></script>
+<script src="assets/js/views/matches.js"></script>
+<script src="assets/js/views/standings.js"></script>
+<script src="assets/js/views/table-studio.js"></script>
+<script src="assets/js/views/mvp.js"></script>
+<script src="assets/js/views/graphics.js"></script>
+<script src="assets/js/views/templates.js"></script>
+<script src="assets/js/views/ai.js"></script>
+<script src="assets/js/views/export.js"></script>
+<script src="assets/js/views/settings.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

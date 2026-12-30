@@ -1,0 +1,13 @@
+# Never serve the configuration or shared helpers as plain text.
+<FilesMatch "^(config\.php|config\.example\.php|_common\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
